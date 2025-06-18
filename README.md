@@ -25,8 +25,8 @@ APP developed by Marcelo Schneider Dalcin
 
 **Create a `.env` file** in the root of the project with the following content, replacing the placeholders:
 
--- POSTGRES_USER= (here put a user)
--- POSTGRES_PASSWORD= (here put a password)
--- DB_URL="postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@localhost:5432/go_bank?sslmode=disable"
+- POSTGRES_USER= (here put a user)
+- POSTGRES_PASSWORD= (here put a password)
+- DB_URL="postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@localhost:5432/go_bank?sslmode=disable"
 
 - Run with makefile!
