@@ -1,4 +1,4 @@
-## GoBank
+## 🏧🦫 GoBank 🦫🏧
 
 APP developed by Marcelo Schneider Dalcin
 
@@ -16,7 +16,7 @@ APP developed by Marcelo Schneider Dalcin
 
 ### Prerequisites
 
-*   [Go](https://golang.org/doc/install) (version X.Y.Z or higher)
+*   [Go](https://golang.org/doc/install) (version 1.24 or higher)
 *   [Docker](https://docs.docker.com/get-docker/)
 *   [Make](https://www.gnu.org/software/make/)
 *   [WSL](https://docs.microsoft.com/en-us/windows/wsl/install) (if on Windows)
