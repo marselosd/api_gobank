@@ -7,8 +7,8 @@ SELECT * FROM transfers WHERE id = $1 LIMIT 1;
 -- name: ListTransfers :many
 SELECT * FROM accounts ORDER BY id LIMIT $1 OFFSET $2;
 
--- name: UpdateTransfer :exec
-UPDATE transfers SET amount = $2 WHERE id = $1;
+-- name: UpdateTransfer :one
+UPDATE transfers SET amount = $2 WHERE id = $1 RETURNING *;
 
 -- name: DeleteTransfer :exec
 DELETE FROM accounts WHERE id = $1;
