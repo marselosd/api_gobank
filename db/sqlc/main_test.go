@@ -15,11 +15,13 @@ const (
 )
 
 var testQueries *Queries
+var testDB *sql.DB
 
 func TestMain(m *testing.M) {
+	var err error
 
 	// Loading DB_URL for dbSource
-	err := godotenv.Load("../../.env")
+	err = godotenv.Load("../../.env")
 	if err != nil {
 		log.Fatalf("Error loading .env file: %v.", err)
 	}
@@ -30,7 +32,7 @@ func TestMain(m *testing.M) {
 	}
 
 	// Main Test
-	testDB, err := sql.Open(dbDriver, dbSource)
+	testDB, err = sql.Open(dbDriver, dbSource)
 	if err != nil {
 		log.Fatalf("Cannot connect to db: %v", err)
 	}
