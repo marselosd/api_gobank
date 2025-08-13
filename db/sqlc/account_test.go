@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func createAccountTest(t *testing.T) Account {
+func createAccountForTest(t *testing.T) Account {
 	arg := CreateAccountParams{
 		Owner:    util.RandomOwner(),
 		Balance:  util.RandomBalance(),
@@ -32,12 +32,12 @@ func createAccountTest(t *testing.T) Account {
 }
 
 func TestCreateAccount(t *testing.T) {
-	createAccountTest(t)
+	createAccountForTest(t)
 }
 
 func TestGetAccount(t *testing.T) {
 	// Create Account
-	account := createAccountTest(t)
+	account := createAccountForTest(t)
 
 	// Get
 	accountGet, err := testQueries.GetAccount(context.Background(), account.ID)
@@ -54,7 +54,7 @@ func TestGetAccount(t *testing.T) {
 
 func TestListAccounts(t *testing.T) {
 	for i := 0; i < 10; i++ {
-		createAccountTest(t)
+		createAccountForTest(t)
 	}
 
 	arg := ListAccountsParams{
@@ -73,7 +73,7 @@ func TestListAccounts(t *testing.T) {
 
 func TestUpdateAccount(t *testing.T) {
 	// Create Account
-	account := createAccountTest(t)
+	account := createAccountForTest(t)
 
 	argUpdate := UpdateAccountParams{
 		ID:      account.ID,
@@ -94,7 +94,7 @@ func TestUpdateAccount(t *testing.T) {
 
 func TestDeleteAccount(t *testing.T) {
 	// Create Account
-	account := createAccountTest(t)
+	account := createAccountForTest(t)
 
 	err := testQueries.DeleteAccount(context.Background(), account.ID)
 	require.NoError(t, err)
