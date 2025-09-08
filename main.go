@@ -3,29 +3,20 @@ package main
 import (
 	"GoBank/api"
 	db "GoBank/db/sqlc"
+	"GoBank/db/util"
 	"database/sql"
-	"github.com/joho/godotenv"
 	"log"
-	"os"
 
 	_ "github.com/lib/pq"
 )
 
-const dbDriver = "postgres"
-const serverAddress = "0.0.0.0:8080"
-
 func main() {
-	err := godotenv.Load("./.env")
+	config, err := util.Load(".")
 	if err != nil {
-		log.Fatalf("Error loading .env file: %v.", err)
+		log.Fatal("Fatal. Couldn't load config:", err)
 	}
 
-	dbSource := os.Getenv("DB_URL")
-	if dbSource == "" {
-		log.Fatalf("DB_URL not set.")
-	}
-
-	connection, err := sql.Open(dbDriver, dbSource)
+	connection, err := sql.Open(config.DBDriver, config.DBUrl)
 	if err != nil {
 		log.Fatal("Fatal. Couldn't connect to db:", err)
 	}
@@ -33,7 +24,7 @@ func main() {
 	store := db.NewStore(connection)
 	server := api.New(store)
 
-	err = server.Start(serverAddress)
+	err = server.Start(config.ServerAddress)
 	if err != nil {
 		log.Fatal("Fatal. Couldn't start server:", err)
 	}
