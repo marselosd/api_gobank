@@ -23,10 +23,12 @@ APP developed by Marcelo Schneider Dalcin
 
 ### How to Install
 
-**Create a `.env` file** in the root of the project with the following content, replacing the placeholders:
+**Create a `app.env` file** in the root of the project with the following content, replacing the placeholders:
 
 - POSTGRES_USER= (here put a user)
 - POSTGRES_PASSWORD= (here put a password)
-- DB_URL="postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@localhost:5432/go_bank?sslmode=disable"
+- DB_URL=postgres://user:password@localhost:5432/go_bank?sslmode=disable
+- SERVER_ADDRESS=0.0.0.0:8080
+- DB_DRIVER=postgres
 
 - Run with makefile!
